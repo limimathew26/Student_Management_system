@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+
+body {
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+background: #f1f4f9;
+}
+
+.login-container {
+width: 380px;
+background: white;
+padding: 40px;
+border-radius: 12px;
+box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+}
+
+.login-container h2 {
+color: #1e3a5f;
+text-align: center;
+margin-bottom: 10px;
+}
+
+.login-container p {
+color: #7b8798;
+text-align: center;
+margin-bottom: 30px;
+}
+
+label {
+display: block;
+margin-bottom: 8px;
+color: #26354a;
+font-weight: 600;
+}
+
+input {
+width: 100%;
+padding: 12px;
+margin-bottom: 20px;
+border: 1px solid #d5dce5;
+border-radius: 6px;
+outline: none;
+}
+
+input:focus {
+border-color: #1e3a5f;
+}
+
+button {
+width: 100%;
+padding: 12px;
+background: #1e3a5f;
+color: white;
+border: none;
+border-radius: 6px;
+font-size: 16px;
+cursor: pointer;
+}
+
+button:hover {
+background: #294d78;
+}
+
+.error {
+color: #d93025;
+text-align: center;
+margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+<h2>Admin Login</h2>
+<p>Student Management System</p>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="POST">
+
+<label>Username</label>
+<input type="text" name="username"
+placeholder="Enter username" required>
+
+<label>Password</label>
+<input type="password" name="password"
+placeholder="Enter password" required>
+
+<button type="submit">Login</button>
+<p class="forgot-password">
+<a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+</p>
+
+</form>
+
+</div>
+
+</body>
+</html>
+

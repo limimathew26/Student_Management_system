@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Management System</title>
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+<div class="home-container">
+    <header class="home-header">
+<div class="home-logo">SMS</div>
+<span>Student Management System</span>
+</header>
+
+<h1>Student Management System</h1>
+
+<p class="home-subtitle">
+A simple and efficient way to manage student records
+and course information.
+</p>
+
+<div class="home-content">
+<h2>Welcome!</h2>
+<p>
+Manage student information, update records
+and organise course details in one place.
+</p>
+
+<a href="{{ url_for('login') }}" class="home-login-btn">
+Admin Login
+</a>
+</div>
+
+<p class="home-footer">
+Student Management System | 2026
+</p>
+
+</div>
+
+</body>
+</html>
+

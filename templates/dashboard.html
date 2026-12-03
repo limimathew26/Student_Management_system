@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Portal</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="success-message">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="sidebar">
+    <a href="{{ url_for('admin_profile') }}" class="admin-profile">
+<div class="admin-icon">A</div>
+<div class="admin-info">
+<h3>{{ admin_name }}</h3>
+<p>Administrator</p>
+</div>
+</a>
+<h2>Student Portal</h2>
+
+<a href="{{ url_for('logout') }}">Logout</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/add_student">Add Student</a>
+<a href="/view_students">View Students</a>
+<a href="/enroll_student">Course Enrollment</a>
+<a href="/">Home</a>
+</div>
+
+<div class="main">
+
+<div class="topbar">
+<h2>Student Management System</h2>
+
+
+
+<form class="search-form" method="GET"
+action="{{ url_for('dashboard') }}">
+<input type="text"
+name="search"
+placeholder="Search for a student..."
+value="{{ search_query }}">
+<button type="submit">🔍</button>
+</form>
+
+<div class="topbar-right">
+<button type="button" class="message-button"
+id="messageToggle" title="Messages">💬</button>
+
+<button type="button" class="notification"
+id="notificationToggle" title="Notifications">🔔</button>
+
+<a class="topbar-admin" href="{{ url_for('admin_profile') }}">
+<div class="topbar-avatar">
+{{ admin_name[0]|upper }}
+</div>
+<div class="topbar-admin-info">
+<span class="topbar-admin-name">{{ admin_name }}</span>
+<span class="topbar-admin-role">Administrator</span>
+</div>
+<span class="admin-arrow">⌄</span>
+</a>
+
+
+</div>
+</div>
+
+
+
+<h1>Overview</h1>
+<p class="subtitle">
+Welcome back! Here's what's happening in your system.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<p>Total Students</p>
+<h2>{{ total_students }}</h2>
+</div>
+
+<div class="card">
+<p>Total Courses</p>
+<h2>{{ total_courses }}</h2>
+</div>
+
+</div>
+
+<div class="actions">
+<h2>Quick Actions</h2>
+
+<a class="btn" href="/add_student">Add Student</a>
+<a class="btn" href="/view_students">View Students</a>
+<a class="btn" href="/enroll_student">Course Enrollment</a>
+</div>
+<div class="dashboard-bottom">
+    <div class="card chart-card">
+     <h2>Course-wise Student Distribution</h2>
+     <div class=""chart-container">
+          <canvas id="courseChart"></canvas>
+     </div>
+    </div>
+
+
+
+
+<div class="card">
+    <h2>Student Info</h2>
+<div class="student-table-scroll">
+<!-- Keep your existing student table here -->
+
+
+<table>
+
+<tr>
+<th>Student ID</th>
+<th>Name</th>
+<th>Age</th>
+<th>Email</th>
+<th>Course</th>
+</tr>
+
+{% for student in recent_students %}
+<tr>
+<td>{{ student[0] }}</td>
+<td>{{ student[1] }}</td>
+<td>{{ student[2] }}</td>
+<td>{{ student[3] }}</td>
+<td>{{ student[4] }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+</div>
+</div>
+</div>
+<script>
+setTimeout(function() {
+const message = document.querySelector(".success-message");
+
+if (message) {
+message.style.transition = "opacity 0.5s ease";
+message.style.opacity = "0";
+
+setTimeout(function() {
+message.remove();
+}, 500);
+}
+}, 1000);
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script type="application/json" id="course-data">
+    {{ course_data | tojson }}
+</script>
+
+<script>
+const courseData = JSON.parse(
+    document.getElementById("course-data").textContent
+);
+
+const courseLabels = courseData.map(course => course[0]);
+const studentCounts = courseData.map(course => course[1]);
+
+
+new Chart(document.getElementById("courseChart"), {
+type: "bar",
+data: {
+labels: courseLabels,
+datasets: [{
+label: "Number of Students",
+data: studentCounts,
+backgroundColor: [
+"#4e73df",
+"#1cc88a",
+"#36b9cc",
+"#f6c23e"
+],
+borderRadius: 4,
+barThickness:25,
+maxBarThickness:30
+}]
+},
+options: {
+responsive: true,
+scales: {
+y: {
+beginAtZero: true,
+ticks: {
+precision: 0
+},
+title: {
+display: true,
+text: "Number of Students"
+}
+},
+x: {
+title: {
+display: true,
+text: "Courses"
+}
+}
+}
+}
+});
+</script>
+
+
+</body>
+</html>
+

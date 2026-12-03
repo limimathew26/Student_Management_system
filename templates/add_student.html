@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Student</title>
+</head>
+<body>
+
+<h1>Student Registration</h1>
+
+<form method="POST" action="/add_student">
+
+<label>Student Name:</label>
+<input type="text" name="student_name" required minlength="3">
+<br><br>
+
+<label>Age:</label>
+<input type="number" name="age"  min="1" max="100" required>
+<br><br>
+
+<label>Email:</label>
+<input type="email" name="email" required>
+<br><br>
+
+<label>Course:</label>
+<select name="course_id" required>
+<option value="">Select Course</option>
+<option value="1">Electronics Engineering</option>
+<option value="2">Computer Science Engineering</option>
+<option value="3">Mechanical Engineering</option>
+<option value="4">Civil Engineering</option>
+</select>
+<br><br>
+
+<button type="submit">Register Student</button>
+
+</form>
+
+</body>
+</html>

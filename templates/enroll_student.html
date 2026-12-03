@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Course Enrollment</title>
+</head>
+<body>
+
+<h1>Course Enrollment</h1>
+
+<form method="POST" action="/enroll_student">
+
+<label>Select Student:</label>
+<select name="student_id" required>
+<option value="">Choose Student</option>
+{% for student in students %}
+<option value="{{ student.student_id }}">
+{{ student.student_name }}
+</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<label>Select Course:</label>
+<select name="course_id" required>
+<option value="">Choose Course</option>
+{% for course in courses %}
+<option value="{{ course.course_id }}">
+{{ course.course_name }}
+</option>
+{% endfor %}
+</select>
+
+<br><br>
+
+<button type="submit">Enroll Student</button>
+
+</form>
+
+<br>
+<a href="/">Back to Home</a>
+
+</body>
+</html>
+
